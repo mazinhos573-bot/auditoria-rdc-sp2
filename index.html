@@ -161,10 +161,10 @@
 </div></section>
 <div id="app" class="hidden"><aside class="sidebar"><div class="brand"><div class="mark">✓</div>Auditoria SP2</div><div class="nav-label">Menu principal</div><div class="nav-row"><a class="nav-item active" href="#overview" onclick="setNav(this)"><span aria-hidden="true">▦</span> &nbsp; <span data-nav-label="Visão geral">Visão geral</span></a><a class="nav-item" href="#redirecionamentos" onclick="setNav(this)"><span aria-hidden="true">⇄</span> &nbsp; <span data-nav-label="Redirecionamentos">Redirecionamentos</span></a><a class="nav-item" href="#triagemErros" onclick="setNav(this)"><span aria-hidden="true">📦</span> &nbsp; <span data-nav-label="Localizar erros">Localizar erros</span></a><a class="nav-item" href="#auditoriaV2" onclick="setNav(this)"><span aria-hidden="true">🔎</span> &nbsp; <span data-nav-label="Auditoria V2">Auditoria V2</span></a><a class="nav-item" href="#records" onclick="setNav(this);return false;"><span aria-hidden="true">☷</span> &nbsp; <span data-nav-label="Registros">Registros</span></a></div><div class="side-bottom">● <span style="color:#79e0b4">Sistema conectado</span><br>Controle de qualidade<br><span id="sideDate"></span></div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow">PAINEL OPERACIONAL / SP2</div><h1>Visão geral</h1><p>Acompanhe o desempenho e as auditorias da operação.</p></div><div class="language-picker"><label for="panelLanguage" style="margin:0">🌐</label><select id="panelLanguage" aria-label="Idioma do painel"><option value="pt">Português</option><option value="en">English</option><option value="zh">简体中文</option></select></div><div class="user-pill"><div class="avatar">AD</div><div class="user-info"><b>Administrador</b><br><span class="muted">Acesso autorizado</span></div><button id="logoutBtn" class="light small">Sair</button></div></header>
-<section id="overview"><div class="shift-panel" id="shiftPanel"><div class="shift-row"><div><strong id="shiftHeading">🕒 Filtro por turno</strong><div class="muted" id="shiftSubtitle" style="font-size:12px;margin-top:5px">Horário de São Paulo · selecione o período operacional</div></div><div class="shift-options" role="group" aria-label="Turno operacional"><button class="shift-option active" type="button" data-shift="GERAL" aria-pressed="true">Geral</button><button class="shift-option" type="button" data-shift="T1" aria-pressed="false">T1</button><button class="shift-option" type="button" data-shift="T2" aria-pressed="false">T2</button><button class="shift-option" type="button" data-shift="T3" aria-pressed="false">T3</button></div><div id="sp2DayBar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;background:#eef4ff;border-radius:12px"><label for="sp2Day" style="margin:0">Data operacional</label><input type="date" id="sp2Day" style="width:175px"><button type="button" id="sp2Today" class="light">Hoje</button><small id="sp2DayNote">Dados diários por turno · T3 termina às 06h do dia seguinte</small></div></div><div id="shiftNotice" class="shift-note">Geral: dados históricos das consultas existentes.</div></div>
+<section id="overview"><div class="shift-panel" id="shiftPanel"><div class="shift-row"><div><strong id="shiftHeading">🕒 Filtro por turno</strong><div class="muted" id="shiftSubtitle" style="font-size:12px;margin-top:5px">Horário de São Paulo · selecione o período operacional</div></div><div class="shift-options" role="group" aria-label="Turno operacional"><button class="shift-option active" type="button" data-shift="GERAL" aria-pressed="true">Geral</button><button class="shift-option" type="button" data-shift="T1" aria-pressed="false">T1</button><button class="shift-option" type="button" data-shift="T2" aria-pressed="false">T2</button><button class="shift-option" type="button" data-shift="T3" aria-pressed="false">T3</button></div><div id="sp2DayBar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;padding:12px;background:#eef4ff;border-radius:12px"><label for="sp2Day" style="margin:0">Data operacional</label><input type="date" id="sp2Day" style="width:175px"><button type="button" id="sp2Today" class="light">Hoje</button><small id="sp2DayNote">Dados diários por turno · T3 termina às 06h do dia seguinte</small></div></div><div id="shiftNotice" class="shift-note">Geral: totais únicos da data operacional selecionada.</div></div>
 <p id="painelSync" role="status">Conectando aos indicadores...</p>
 <div class="ops-cards" aria-label="Indicadores operacionais">
- <article class="ops-card"><div class="ops-tag">Operação</div><div class="ops-title">Bases (DS)</div><div class="ops-value" id="basesDsValue">—</div><div class="ops-note">Rotas distintas do recebimento</div></article>
+ <article class="ops-card"><div class="ops-tag">Operação</div><div class="ops-title">Bases (DS)</div><div class="ops-value" id="basesDsValue">—</div><div class="ops-note">Bases distintas no resumo do período</div></article>
  <article class="ops-card"><div class="ops-tag">Volume</div><div class="ops-title">Waybills únicos</div><div class="ops-value" id="waybillsUnicosValue">—</div><div class="ops-note">Pacotes distintos</div></article>
  <article class="ops-card"><div class="ops-tag">Recebimento</div><div class="ops-title">Sacas recebidas</div><div class="ops-value" id="sacasRecebidasValue">—</div><div class="ops-note">Sacos distintos</div></article>
  <article class="ops-card"><div class="ops-tag">Consolidação</div><div class="ops-title">Sacas Consolidadas 已装袋</div><div class="ops-value" id="sacasConsolidadasValue">—</div><div class="ops-note" id="sacasConsolidadasNote">Sacas distintas consolidadas no período</div></article>
@@ -715,7 +715,7 @@ const LANG={
  'Data do recebimento':['Receipt date','收货日期'],'Todas as datas':['All dates','全部日期'],'Recebimento':['Receiving','收货'],'GERAL · Pacotes únicos':['TOTAL · Unique parcels','总计 · 唯一包裹'],'AVULSOS · Pacotes':['LOOSE · Parcels','散件 · 包裹'],'SACAS · Distintas':['BAGS · Distinct','袋数 · 不重复'],'🏆 Ranking das bases':['🏆 Station ranking','🏆 站点排名'],'Clique no botão giratório para abrir ou fechar a lista':['Click the rotating button to expand or collapse','点击旋转按钮展开或收起列表'],
  'Ranking por base de destino':['Ranking by destination station','按目的站点排名'],'Ordenado do maior para o menor volume de pacotes':['Sorted by parcel volume, highest first','按包裹数量从高到低排序'],'Posição':['Rank','排名'],'Base de destino':['Destination station','目的站点'],'Avulsos':['Loose parcels','散件'],'Sacas':['Bags','袋数'],'Total de pacotes':['Total parcels','包裹总数'],'TOTAL GERAL':['GRAND TOTAL','总计'],'Mostrar todas as bases':['Show all stations','显示全部站点'],'Mostrar somente 10':['Show top 10','只显示前10名'],
  'Volume de pacotes por hora':['Parcels by hour','每小时包裹量'],'O maior pico aparece destacado no gráfico':['Peak hour is highlighted','高峰时段已突出显示'],'Atualizar':['Refresh','刷新'],'Consolidação iMile · RDC-SP2':['iMile consolidation · RDC-SP2','iMile 集包 · RDC-SP2'],'Auditoria geral · Histórico de pacotes':['General audit · Parcel history','综合审核 · 包裹历史'],
- 'Bases (DS)':['Station scans (DS)','站点扫描 (DS)'],'Waybills únicos':['Unique waybills','唯一运单'],'Sacas recebidas':['Bags received','已收袋数'],'Sacas Consolidadas 已装袋':['Consolidated bags','已装袋数'],'Pacotes avulsos':['Loose parcels','散件包裹'],'Taxa de Erro 错误率':['Error rate','错误率'],'Em bases divergentes':['Station discrepancies','站点差异'],'Parados no piso':['Unprocessed on floor','滞留包裹'],
+ 'Bases (DS)':['Destination stations (DS)','目的站点 (DS)'],'Bases distintas no resumo do período':['Distinct stations in the period summary','期间汇总中的不同站点'],'Waybills únicos':['Unique waybills','唯一运单'],'Sacas recebidas':['Bags received','已收袋数'],'Sacas Consolidadas 已装袋':['Consolidated bags','已装袋数'],'Pacotes avulsos':['Loose parcels','散件包裹'],'Taxa de Erro 错误率':['Error rate','错误率'],'Em bases divergentes':['Station discrepancies','站点差异'],'Parados no piso':['Unprocessed on floor','滞留包裹'],
  'Total de auditorias':['Total audits','审核总数'],'Conformes':['Compliant','合规'],'Não conformes':['Non-compliant','不合规'],'Em andamento':['In progress','进行中'],'Auditorias por área':['Audits by area','按区域审核'],'Resumo de conformidade':['Compliance overview','合规概览'],'Registros de auditoria':['Audit records','审核记录'],
  'Redirecionamentos autorizados':['Authorized redirects','已授权改派'],'Histórico de autorizações':['Authorization history','授权历史'],'Localização e correção de pacotes':['Locate and correct parcels','包裹定位与纠正'],'Erros ativos':['Active errors','未处理错误'],'Corrigidos':['Corrected','已纠正'],'Autorizados':['Authorized','已授权'],'Nova auditoria':['New audit','新建审核'],'Salvar auditoria':['Save audit','保存审核'],'Pesquisar':['Search','搜索'],'Limpar filtros':['Clear filters','清除筛选'],'Exportar CSV':['Export CSV','导出 CSV'],
  'Operação':['Operation','操作'],'Volume':['Volume','数量'],'Qualidade':['Quality','质量'],'Divergências':['Discrepancies','差异'],'Atenção':['Attention','注意'],'Ranking':['Ranking','排名'],'Base original':['Original station','原站点'],'Base autorizada':['Authorized station','授权站点'],'Data da autorização':['Authorization date','授权日期'],'Quantidade autorizada (pacotes)':['Authorized quantity (parcels)','授权数量（包裹）'],'Observação':['Notes','备注'],'Situação':['Status','状态'],'Ação':['Action','操作'],'Destino':['Destination','目的地'],'Origem':['Origin','来源'],'Responsável':['Responsible','负责人'],'Área':['Area','区域'],'Status':['Status','状态'],'Data':['Date','日期']
@@ -840,7 +840,7 @@ async function loadQualidadeTurno(shift,shiftSequence){
  }catch(e){console.warn('Resumo de qualidade:',e.message);}
 }
 let selectedOperationalShift='GERAL';
-const SHIFT_LABELS={pt:{title:'🕒 Filtro por turno',subtitle:'Horário de São Paulo · selecione o período operacional',general:'Geral: dados históricos das consultas existentes.',pending:'Recebimento e consolidação filtrados por turno. Outros indicadores aguardam consultas específicas.'},en:{title:'🕒 Shift filter',subtitle:'São Paulo time · select operational shift',general:'All: historical data from existing queries.',pending:'Receiving and consolidation are filtered by shift. Other indicators await shift-specific queries.'},zh:{title:'🕒 班次筛选',subtitle:'圣保罗时间 · 选择运营班次',general:'全部：来自现有查询的历史数据。',pending:'收货与装袋数据已按班次筛选；其他指标仍需专用查询。'}};
+const SHIFT_LABELS={pt:{title:'🕒 Filtro por turno',subtitle:'Horário de São Paulo · selecione o período operacional',general:'Geral: totais únicos da data operacional selecionada.',pending:'Recebimento e consolidação filtrados por turno. Outros indicadores aguardam consultas específicas.'},en:{title:'🕒 Shift filter',subtitle:'São Paulo time · select operational shift',general:'All: distinct totals for the selected operational date.',pending:'Receiving and consolidation are filtered by shift. Other indicators await shift-specific queries.'},zh:{title:'🕒 班次筛选',subtitle:'圣保罗时间 · 选择运营班次',general:'全部：所选运营日期的不重复汇总。',pending:'收货与装袋数据已按班次筛选；其他指标仍需专用查询。'}};
 function paintShiftLanguage(){const d=SHIFT_LABELS[(typeof currentLang!=='undefined'&&currentLang)||'pt']||SHIFT_LABELS.pt;
  $('shiftHeading').textContent=d.title;$('shiftSubtitle').textContent=d.subtitle;
  $('shiftNotice').textContent=selectedOperationalShift==='GERAL'?d.general:d.pending;
@@ -905,9 +905,9 @@ async function sp2LoadDaily(){
   // GERAL não é um turno gravado obrigatoriamente no banco. Usar GERAL se existir;
   // caso contrário, combinar os resumos T1/T2/T3 da mesma data.
   const [a,b,c]=await Promise.allSettled([
-   db.from('sp2_diario_turnos').select('*').eq('data_operacional',day).in('turno',shift==='GERAL'?['GERAL','T1','T2','T3']:[shift]),
-   db.from('sp2_diario_rotas').select('*').eq('data_operacional',day).in('turno',shift==='GERAL'?['T1','T2','T3']:[shift]).order('pacotes_unicos',{ascending:false}).limit(500),
-   db.from('sp2_diario_horas').select('*').eq('data_operacional',day).in('turno',shift==='GERAL'?['T1','T2','T3']:[shift])
+   db.from('sp2_diario_turnos').select('*').eq('data_operacional',day).eq('turno',shift),
+   db.from('sp2_diario_rotas').select('*').eq('data_operacional',day).eq('turno',shift).order('pacotes_unicos',{ascending:false}).limit(500),
+   db.from('sp2_diario_horas').select('*').eq('data_operacional',day).eq('turno',shift)
   ]);
   if(token!==sp2LoadToken)return;
   if(a.status==='rejected')throw a.reason;
@@ -915,15 +915,6 @@ async function sp2LoadDaily(){
   const rows=a.value.data||[];
   const useful=r=>['pacotes_unicos','pacotes_avulsos','sacas_recebidas','sacas_consolidadas','bases_ds'].some(k=>Number(r[k]||0)>0);
   let r=rows.find(x=>x.turno===shift&&useful(x));
-  let aggregated=false;
-  if(!r&&shift==='GERAL'){
-   const shifts=rows.filter(x=>['T1','T2','T3'].includes(x.turno)&&useful(x));
-   if(shifts.length){
-    aggregated=true;r={};
-    for(const key of ['pacotes_unicos','pacotes_avulsos','sacas_recebidas','sacas_consolidadas','bases_ds','historico_unico','presentes_ambos'])r[key]=shifts.reduce((n,x)=>n+Number(x[key]||0),0);
-    r.atualizado_em=shifts.map(x=>x.atualizado_em).filter(Boolean).sort().at(-1);
-   }
-  }
   if(!r){
    // Se o Supabase devolver resumo ausente/zerado, manter apenas o cache
    // da MESMA data e do MESMO turno, identificando-o como dado anterior.
@@ -952,13 +943,14 @@ async function sp2LoadDaily(){
   const put=(id,v)=>{if($(id))$(id).textContent=(v===null||v===undefined)?'—':numBR(Number(v))};
   put('waybillsUnicosValue',r.pacotes_unicos);put('pacotesAvulsosValue',r.pacotes_avulsos);
   put('sacasRecebidasValue',r.sacas_recebidas);put('sacasConsolidadasValue',r.sacas_consolidadas);
-  put('historicoUnicoValue',Number(r.historico_unico)>0?r.historico_unico:null);put('presentesAmbosValue',Number(r.presentes_ambos)>0?r.presentes_ambos:null);
-  put('basesDsValue',Number(r.bases_ds)>0?r.bases_ds:null);put('recvTotal',r.pacotes_unicos);
+  put('historicoUnicoValue',r.historico_unico);put('presentesAmbosValue',r.presentes_ambos);
+  put('basesDsValue',r.bases_ds);put('recvTotal',r.pacotes_unicos);
   put('recvAvulsos',r.pacotes_avulsos);put('recvSacas',r.sacas_recebidas);
-  if($('coberturaRecebimentoValue'))$('coberturaRecebimentoValue').textContent=r.pacotes_unicos&&Number(r.presentes_ambos)>0?((100*Number(r.presentes_ambos)/r.pacotes_unicos).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'):'—';
+  if($('coberturaRecebimentoValue'))$('coberturaRecebimentoValue').textContent=Number(r.pacotes_unicos)>0&&r.presentes_ambos!=null?((100*Number(r.presentes_ambos)/r.pacotes_unicos).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'):'—';
   if($('recvPeriodLabel'))$('recvPeriodLabel').textContent=`${shift} · ${day} · dados diários`;
   if($('auditoriaGeralStatus'))$('auditoriaGeralStatus').textContent=`Resumo ${shift} · ${day}`;
-  if($('waybillsProblemaNote'))$('waybillsProblemaNote').textContent='Erros e divergências precisam de confirmação pelo rastreamento.';
+  for(const id of ['taxaErroValue','basesDivergentesValue','paradosPisoValue','divergenciasNaoCobertasValue'])if($(id))$(id).textContent='—';
+   if($('waybillsProblemaNote'))$('waybillsProblemaNote').textContent='Erros e divergências precisam de confirmação pelo rastreamento.';
   if(b.status==='fulfilled'&&!b.value.error){
    const byRoute=new Map();
    for(const x of b.value.data||[]){const key=x.rota||'Sem rota',v=byRoute.get(key)||{base:key,total_pacotes:0,avulsos:0,sacas:0};v.total_pacotes+=Number(x.pacotes_unicos||0);v.avulsos+=Number(x.pacotes_avulsos||0);v.sacas+=Number(x.sacas_distintas||0);byRoute.set(key,v)}
@@ -969,7 +961,7 @@ async function sp2LoadDaily(){
    const byHour=new Map();for(const x of c.value.data||[]){const key=String(x.hora),v=byHour.get(key)||{turno:shift,hora:x.hora,pacotes_unicos:0};v.pacotes_unicos+=Number(x.pacotes_unicos||0);byHour.set(key,v)}
    recvPaintHours([...byHour.values()]);
   }
-  $('painelSync').textContent=`${shift} · ${day} · ${aggregated?'soma dos turnos (contagens únicas podem se repetir entre turnos) · ':''}atualizado ${r.atualizado_em?new Date(r.atualizado_em).toLocaleTimeString('pt-BR'):'—'} · Supabase`;
+  $('painelSync').textContent=`${shift} · ${day} · atualizado ${r.atualizado_em?new Date(r.atualizado_em).toLocaleTimeString('pt-BR'):'—'} · Supabase`;
   saveDashboard();
   await loadAudits();if(token!==sp2LoadToken)return;
   sp2LoadPendencias();if(typeof loadErros==='function'){errPage=0;loadErros()}
