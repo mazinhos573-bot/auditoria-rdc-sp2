@@ -169,11 +169,11 @@
  <article class="ops-card"><div class="ops-tag">Recebimento</div><div class="ops-title">Sacas recebidas</div><div class="ops-value" id="sacasRecebidasValue">—</div><div class="ops-note">Sacos distintos</div></article>
  <article class="ops-card"><div class="ops-tag">Consolidação</div><div class="ops-title">Sacas Consolidadas 已装袋</div><div class="ops-value" id="sacasConsolidadasValue">—</div><div class="ops-note" id="sacasConsolidadasNote">Sacas distintas consolidadas no período</div></article>
  <article class="ops-card"><div class="ops-tag">Pacotes</div><div class="ops-title">Pacotes avulsos</div><div class="ops-value" id="pacotesAvulsosValue">—</div><div class="ops-note">Recebidos fora de saca</div></article>
- <article class="ops-card"><div class="ops-tag">Qualidade</div><div class="ops-title">Taxa de Erro 错误率</div><div class="ops-value" id="taxaErroValue">—</div><div class="ops-note" id="waybillsProblemaNote">Aguardando auditoria da Consolidação</div></article>
- <article class="ops-card"><div class="ops-tag">Divergências</div><div class="ops-title">Em bases divergentes</div><div class="ops-value" id="basesDivergentesValue">—</div><div class="ops-note">Pacotes lidos em 2+ estações</div></article>
- <article class="ops-card"><div class="ops-tag">Atenção</div><div class="ops-title">Parados no piso</div><div class="ops-value" id="paradosPisoValue">—</div><div class="ops-note">Sem consolidação há 48h · estimativa, sem expedição</div></article>
+ <article class="ops-card"><div class="ops-tag">Qualidade</div><div class="ops-title">Taxa de divergência 错误率</div><div class="ops-value" id="taxaErroValue">—</div><div class="ops-note" id="waybillsProblemaNote">Aguardando auditoria da Consolidação</div></article>
+ <article class="ops-card"><div class="ops-tag">Divergências</div><div class="ops-title">Divergências em aberto</div><div class="ops-value" id="basesDivergentesValue">—</div><div class="ops-note">Auditoria V2 · ainda não corrigidas</div></article>
+ <article class="ops-card"><div class="ops-tag">Atenção</div><div class="ops-title">Parados no piso</div><div class="ops-value" id="paradosPisoValue">—</div><div class="ops-note">Requer confirmação por rastreamento</div></article>
 </div>
-<div class="panel" id="auditoriaGeralPanel"><div class="panel-head"><div><h2>Auditoria geral · Histórico de pacotes</h2><p>Recebimento + Consolidação · waybills únicos, sem duplicidade entre operações</p></div><button type="button" class="light small" id="refreshAuditoriaGeralBtn">↻ Atualizar</button></div><div class="ops-cards" style="margin-bottom:10px"><article class="ops-card"><div class="ops-tag">Histórico do período</div><div class="ops-title">Pacotes únicos</div><div class="ops-value" id="historicoUnicoValue">—</div><div class="ops-note">Recebidos ou consolidados, sem duplicar waybills</div></article><article class="ops-card"><div class="ops-tag">Cruzamento</div><div class="ops-title">Presentes nas duas operações</div><div class="ops-value" id="presentesAmbosValue">—</div><div class="ops-note">Waybills no Recebimento e na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Cobertura</div><div class="ops-title">Cobertura do Recebimento</div><div class="ops-value" id="coberturaRecebimentoValue">—</div><div class="ops-note">Recebidos que também aparecem na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Conferência</div><div class="ops-title">Divergências não cobertas</div><div class="ops-value" id="divergenciasNaoCobertasValue">—</div><div class="ops-note">Por rota e data, após considerar autorizações</div></article></div><p class="muted" id="auditoriaGeralStatus" role="status" style="font-size:12px;margin:0">Aguardando consulta ao Supabase...</p><p class="muted" style="font-size:12px;margin:8px 0 0">A Taxa de Erro mede apenas a Consolidação, onde há destinos para comparação. Não significa que todos os pacotes apenas recebidos tenham sido auditados quanto ao destino. Autorizações por quantidade não identificam waybills individuais.</p></div>
+<div class="panel" id="auditoriaGeralPanel"><div class="panel-head"><div><h2>Auditoria geral · Histórico de pacotes</h2><p>Recebimento + Consolidação · waybills únicos, sem duplicidade entre operações</p></div><button type="button" class="light small" id="refreshAuditoriaGeralBtn">↻ Atualizar</button></div><div class="ops-cards" style="margin-bottom:10px"><article class="ops-card"><div class="ops-tag">Histórico do período</div><div class="ops-title">Pacotes únicos</div><div class="ops-value" id="historicoUnicoValue">—</div><div class="ops-note">Recebidos ou consolidados, sem duplicar waybills</div></article><article class="ops-card"><div class="ops-tag">Cruzamento</div><div class="ops-title">Presentes nas duas operações</div><div class="ops-value" id="presentesAmbosValue">—</div><div class="ops-note">Waybills no Recebimento e na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Cobertura</div><div class="ops-title">Cobertura do Recebimento</div><div class="ops-value" id="coberturaRecebimentoValue">—</div><div class="ops-note">Recebidos que também aparecem na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Conferência</div><div class="ops-title">Divergências não cobertas</div><div class="ops-value" id="divergenciasNaoCobertasValue">—</div><div class="ops-note">Por rota e data, após considerar autorizações</div></article></div><p class="muted" id="auditoriaGeralStatus" role="status" style="font-size:12px;margin:0">Aguardando consulta ao Supabase...</p><p class="muted" style="font-size:12px;margin:8px 0 0">A taxa de divergência considera a última consolidação disponível de cada pacote no período, inclusive divergências já corrigidas. Não representa confirmação por rastreamento. O histórico pode mudar com novas leituras. Autorizações por quantidade não identificam waybills individuais.</p></div>
 <div class="panel" id="recebimentosPanel"><div class="panel-head"><div><h2>Recebimentos iMile · RDC-SP2</h2><p id="imilePeriodo">Leituras reais do banco de dados · todas as datas</p></div><button type="button" class="light small" id="refreshImileBtn">↻ Atualizar</button></div><p class="muted" id="imileStatus" role="status">Aguardando consulta...</p><div class="chart-wrap"><canvas id="imileChart"></canvas></div></div>
 <div class="panel" id="rankingRecebimentoPanel"><div class="panel-head"><div><h2>📊 Picos e ranking de recebimento por base</h2><p>Pacotes únicos por hora · bases de destino · sacas sem duplicidade</p></div><button type="button" class="light small" id="refreshRankingBtn">↻ Atualizar</button></div>
 <div class="recv-toolbar"><div class="field"><label for="recvDate">Data do recebimento</label><input type="date" id="recvDate"></div><button type="button" class="light small" id="recvAllDates">Todas as datas</button><span id="recvPeriodLabel" class="muted" style="font-size:12px">Histórico completo</span></div>
@@ -240,7 +240,7 @@ function busy(btn,on,label){btn.disabled=on;if(on){btn.dataset.old=btn.textConte
 const DASH_CACHE_KEY='rdc-sp2-dashboard-v3';
 const SHIFT_PREF_KEY='rdc-sp2-shift-preference';
 const DATE_PREF_KEY='rdc-sp2-date-preference';
-const DASH_IDS=['basesDsValue','waybillsUnicosValue','sacasRecebidasValue','pacotesAvulsosValue','sacasConsolidadasValue','sacasConsolidadasNote','taxaErroValue','waybillsProblemaNote','historicoUnicoValue','presentesAmbosValue','coberturaRecebimentoValue','divergenciasNaoCobertasValue','paradosPisoValue','basesDivergentesValue','imilePeriodo','consolidacaoPeriodo','consolidacaoDetalhes'];
+const DASH_IDS=['basesDsValue','waybillsUnicosValue','sacasRecebidasValue','pacotesAvulsosValue','sacasConsolidadasValue','sacasConsolidadasNote','historicoUnicoValue','presentesAmbosValue','coberturaRecebimentoValue','imilePeriodo','consolidacaoPeriodo','consolidacaoDetalhes'];
 let dashboardRefreshInProgress=false;
 function dashboardCacheKey(){return DASH_CACHE_KEY+':'+sp2SelectedDate()+':'+selectedOperationalShift}
 function restoreDashboard(){
@@ -542,7 +542,7 @@ window.revokeRoute=async id=>{
  if(!currentUser||currentUser.id!==ADMIN_UID)return;
  const r=routes.find(x=>x.id===id);if(!r||!confirm(`Revogar autorização ${r.base_origem} → ${r.base_destino} de ${r.data}?`))return;
  const {error}=await db.from('redirecionamentos_autorizados').update({ativo:false}).eq('id',id);
- if(error)toast('Não foi possível revogar: '+error.message,true);else{toast('Autorização revogada.');await loadRoutes();await loadAuditoriaGeral()}
+ if(error)toast('Não foi possível revogar: '+error.message,true);else{toast('Autorização revogada.');await loadRoutes();await sp2LoadDaily()}
 };
 
 // Auditoria por AWB: tabela independente, sem alterar autorizações antigas por rota.
@@ -895,11 +895,30 @@ async function sp2ShowHistoricalAuditCount(token,shift,day){
  }catch(e){if(token===sp2LoadToken)$('painelSync').textContent+=' | Não foi possível consultar o histórico: '+e.message}
 }
 
+async function sp2LoadQuality(token,shift,day){
+ const note=$('waybillsProblemaNote');
+ try{
+  const {data,error}=await db.rpc('sp2_painel_qualidade_dia',{p_dia:day,p_turno:shift});
+  if(token!==sp2LoadToken)return;
+  if(error)throw error;
+  const q=Array.isArray(data)?data[0]:data;
+  if(!q||!q.disponivel){note.textContent='Sem cobertura de auditoria para esta data.';return}
+  const n=Number(q.avaliados),d=Number(q.divergencias_detectadas),a=Number(q.divergencias_abertas);
+  if(![n,d,a].every(Number.isSafeInteger)||n<0||d<0||a<0||d>n||a>d)throw Error('Resumo de qualidade inconsistente');
+  if(n===0){note.textContent='Nenhum pacote com destinos comparáveis no período.';return}
+  $('taxaErroValue').textContent=(100*d/n).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+  $('basesDivergentesValue').textContent=numBR(a);
+  note.textContent=numBR(d)+' divergências / '+numBR(n)+' pacotes avaliados';
+ }catch(e){if(token===sp2LoadToken){note.textContent='Auditoria V2 indisponível para este período.';console.warn('Qualidade V2',e)}}
+}
 let sp2LatestFallbackAttempted=false;
 async function sp2LoadDaily(){
  if(!currentUser||currentUser.id!==ADMIN_UID)return;
  const token=++sp2LoadToken,shift=selectedOperationalShift,day=sp2SelectedDate();
  const hadCache=restoreDashboard();
+ for(const id of ['taxaErroValue','basesDivergentesValue','paradosPisoValue','divergenciasNaoCobertasValue'])if($(id))$(id).textContent='—';
+ $('waybillsProblemaNote').textContent='Consultando Auditoria V2...';
+ void sp2LoadQuality(token,shift,day);
  $('painelSync').textContent=`Consultando ${shift} · ${day}...`;
  try{
   // GERAL não é um turno gravado obrigatoriamente no banco. Usar GERAL se existir;
@@ -949,8 +968,6 @@ async function sp2LoadDaily(){
   if($('coberturaRecebimentoValue'))$('coberturaRecebimentoValue').textContent=Number(r.pacotes_unicos)>0&&r.presentes_ambos!=null?((100*Number(r.presentes_ambos)/r.pacotes_unicos).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%'):'—';
   if($('recvPeriodLabel'))$('recvPeriodLabel').textContent=`${shift} · ${day} · dados diários`;
   if($('auditoriaGeralStatus'))$('auditoriaGeralStatus').textContent=`Resumo ${shift} · ${day}`;
-  for(const id of ['taxaErroValue','basesDivergentesValue','paradosPisoValue','divergenciasNaoCobertasValue'])if($(id))$(id).textContent='—';
-   if($('waybillsProblemaNote'))$('waybillsProblemaNote').textContent='Erros e divergências precisam de confirmação pelo rastreamento.';
   if(b.status==='fulfilled'&&!b.value.error){
    const byRoute=new Map();
    for(const x of b.value.data||[]){const key=x.rota||'Sem rota',v=byRoute.get(key)||{base:key,total_pacotes:0,avulsos:0,sacas:0};v.total_pacotes+=Number(x.pacotes_unicos||0);v.avulsos+=Number(x.pacotes_avulsos||0);v.sacas+=Number(x.sacas_distintas||0);byRoute.set(key,v)}
