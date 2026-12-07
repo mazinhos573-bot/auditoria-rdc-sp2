@@ -171,7 +171,7 @@
  <article class="ops-card"><div class="ops-tag">Pacotes</div><div class="ops-title">Pacotes avulsos</div><div class="ops-value" id="pacotesAvulsosValue">—</div><div class="ops-note">Recebidos fora de saca</div></article>
  <article class="ops-card"><div class="ops-tag">Qualidade</div><div class="ops-title">Taxa de divergência 错误率</div><div class="ops-value" id="taxaErroValue">—</div><div class="ops-note" id="waybillsProblemaNote">Aguardando auditoria da Consolidação</div></article>
  <article class="ops-card"><div class="ops-tag">Divergências</div><div class="ops-title">Divergências em aberto</div><div class="ops-value" id="basesDivergentesValue">—</div><div class="ops-note">Auditoria V2 · ainda não corrigidas</div></article>
- <article class="ops-card"><div class="ops-tag">Atenção</div><div class="ops-title">Parados no piso</div><div class="ops-value" id="paradosPisoValue">—</div><div class="ops-note">Requer confirmação por rastreamento</div></article>
+ <article class="ops-card"><div class="ops-tag">Atenção</div><div class="ops-title">Possíveis parados no piso</div><div class="ops-value" id="paradosPisoValue">—</div><div class="ops-note">Rastreamento parcial; não confirma presença física</div></article>
 </div>
 <div class="panel" id="auditoriaGeralPanel"><div class="panel-head"><div><h2>Auditoria geral · Histórico de pacotes</h2><p>Recebimento + Consolidação · waybills únicos, sem duplicidade entre operações</p></div><button type="button" class="light small" id="refreshAuditoriaGeralBtn">↻ Atualizar</button></div><div class="ops-cards" style="margin-bottom:10px"><article class="ops-card"><div class="ops-tag">Histórico do período</div><div class="ops-title">Pacotes únicos</div><div class="ops-value" id="historicoUnicoValue">—</div><div class="ops-note">Recebidos ou consolidados, sem duplicar waybills</div></article><article class="ops-card"><div class="ops-tag">Cruzamento</div><div class="ops-title">Presentes nas duas operações</div><div class="ops-value" id="presentesAmbosValue">—</div><div class="ops-note">Waybills no Recebimento e na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Cobertura</div><div class="ops-title">Cobertura do Recebimento</div><div class="ops-value" id="coberturaRecebimentoValue">—</div><div class="ops-note">Recebidos que também aparecem na Consolidação</div></article><article class="ops-card"><div class="ops-tag">Conferência</div><div class="ops-title">Divergências não cobertas</div><div class="ops-value" id="divergenciasNaoCobertasValue">—</div><div class="ops-note">Por rota e data, após considerar autorizações</div></article></div><p class="muted" id="auditoriaGeralStatus" role="status" style="font-size:12px;margin:0">Aguardando consulta ao Supabase...</p><p class="muted" style="font-size:12px;margin:8px 0 0">A taxa de divergência considera a última consolidação disponível de cada pacote no período, inclusive divergências já corrigidas. Não representa confirmação por rastreamento. O histórico pode mudar com novas leituras. Autorizações por quantidade não identificam waybills individuais.</p></div>
 <div class="panel" id="recebimentosPanel"><div class="panel-head"><div><h2>Recebimentos iMile · RDC-SP2</h2><p id="imilePeriodo">Leituras reais do banco de dados · todas as datas</p></div><button type="button" class="light small" id="refreshImileBtn">↻ Atualizar</button></div><p class="muted" id="imileStatus" role="status">Aguardando consulta...</p><div class="chart-wrap"><canvas id="imileChart"></canvas></div></div>
@@ -200,8 +200,8 @@
  <div class="table-wrap"><table style="min-width:1050px"><thead><tr><th>Data</th><th>Origem</th><th>Destino</th><th>Autorizados</th><th>Bipados</th><th>Pendentes</th><th>Excedentes</th><th>Situação</th><th>Observação</th><th>Ação</th></tr></thead><tbody id="routesBody"><tr><td colspan="10" class="empty">Carregando autorizações...</td></tr></tbody></table></div>
  <p class="auth-note">Contagem por rota e data baseada nos waybills distintos bipados na Consolidação. Autorizações antigas sem quantidade não liberam pacotes. Excedentes e rotas duplicadas exigem conferência; a contagem não identifica individualmente quais waybills foram autorizados e é considerada na Taxa de Erro operacional por rota e data.</p>
 </section>
-<section class="panel" id="sp2PendenciasPanel"><div class="panel-head"><div><h2>📦 Pendências de piso e Not Arrived</h2><p>Listas independentes · filtro Geral/T1/T2/T3 compartilhado · sem confirmação de expedição automática nesta etapa.</p></div><button type="button" class="light small" id="sp2ReloadPendencias">↻ Atualizar</button></div>
-<div class="sp2-pending-card"><div class="sp2-pending-head"><div><b>Pacotes e sacas sem movimentação há 48h+</b><div class="sp2-pending-count" id="sp2PisoCount">—</div><div class="sp2-pending-note">Candidatos à verificação; não comprova presença física no RDC</div></div><button type="button" class="sp2-rotary" id="sp2PisoToggle" aria-label="Abrir ou fechar lista de pendências" aria-expanded="false">⟳</button></div><div class="sp2-pending-list hidden" id="sp2PisoList"><div class="table-wrap"><table><thead><tr><th>AWB</th><th>Saca</th><th>Última movimentação</th><th>Data/hora</th><th>Estação</th><th>Situação</th></tr></thead><tbody id="sp2PisoRows"></tbody></table></div><p class="sp2-pending-note" id="sp2PisoInfo"></p></div></div>
+<section class="panel" id="sp2PendenciasPanel"><div class="panel-head"><div><h2>📦 Pendências de piso e Not Arrived</h2><p>Listas independentes · data operacional e turno · resultados do rastreamento parcial.</p></div><button type="button" class="light small" id="sp2ReloadPendencias">↻ Atualizar</button></div>
+<div class="sp2-pending-card"><div class="sp2-pending-head"><div><b>Pacotes com possível permanência no piso</b><div class="sp2-pending-count" id="sp2PisoCount">—</div><div class="sp2-pending-note">Candidatos à verificação; não comprova presença física no RDC</div></div><button type="button" class="sp2-rotary" id="sp2PisoToggle" aria-label="Abrir ou fechar lista de pendências" aria-expanded="false">⟳</button></div><div class="sp2-pending-list hidden" id="sp2PisoList"><div class="table-wrap"><table><thead><tr><th>AWB</th><th>Saca</th><th>Última movimentação</th><th>Data/hora</th><th>Estação</th><th>Situação</th></tr></thead><tbody id="sp2PisoRows"></tbody></table></div><p class="sp2-pending-note" id="sp2PisoInfo"></p></div></div>
 <div class="sp2-pending-card"><div class="sp2-pending-head"><div><b>Pacotes Not Arrived</b><div class="sp2-pending-count" id="sp2NotCount">—</div><div class="sp2-pending-note">Ocorrências efetivamente identificadas no rastreamento</div></div><button type="button" class="sp2-rotary" id="sp2NotToggle" aria-label="Abrir ou fechar lista Not Arrived" aria-expanded="false">⟳</button></div><div class="sp2-pending-list hidden" id="sp2NotList"><div class="table-wrap"><table><thead><tr><th>AWB</th><th>Saca</th><th>Base</th><th>Última movimentação</th><th>Data/hora</th><th>Situação</th></tr></thead><tbody id="sp2NotRows"></tbody></table></div><p class="sp2-pending-note" id="sp2NotInfo"></p></div></div>
 <p class="sp2-pending-note" id="sp2PendenciasStatus">Aguardando dados do Supabase.</p></section>
 <section id="triagemErros" class="panel"><div class="panel-head"><div><h2>📦 Localização e correção de pacotes</h2><p>AWB, saca, destino informado e destino correto. Uma lista por vez.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="light small" id="errHistoryMode" aria-pressed="false">📚 Ver histórico completo</button><button type="button" class="light small" id="reloadErros">↻ Atualizar</button></div></div>
@@ -715,14 +715,14 @@ const LANG={
  'Data do recebimento':['Receipt date','收货日期'],'Todas as datas':['All dates','全部日期'],'Recebimento':['Receiving','收货'],'GERAL · Pacotes únicos':['TOTAL · Unique parcels','总计 · 唯一包裹'],'AVULSOS · Pacotes':['LOOSE · Parcels','散件 · 包裹'],'SACAS · Distintas':['BAGS · Distinct','袋数 · 不重复'],'🏆 Ranking das bases':['🏆 Station ranking','🏆 站点排名'],'Clique no botão giratório para abrir ou fechar a lista':['Click the rotating button to expand or collapse','点击旋转按钮展开或收起列表'],
  'Ranking por base de destino':['Ranking by destination station','按目的站点排名'],'Ordenado do maior para o menor volume de pacotes':['Sorted by parcel volume, highest first','按包裹数量从高到低排序'],'Posição':['Rank','排名'],'Base de destino':['Destination station','目的站点'],'Avulsos':['Loose parcels','散件'],'Sacas':['Bags','袋数'],'Total de pacotes':['Total parcels','包裹总数'],'TOTAL GERAL':['GRAND TOTAL','总计'],'Mostrar todas as bases':['Show all stations','显示全部站点'],'Mostrar somente 10':['Show top 10','只显示前10名'],
  'Volume de pacotes por hora':['Parcels by hour','每小时包裹量'],'O maior pico aparece destacado no gráfico':['Peak hour is highlighted','高峰时段已突出显示'],'Atualizar':['Refresh','刷新'],'Consolidação iMile · RDC-SP2':['iMile consolidation · RDC-SP2','iMile 集包 · RDC-SP2'],'Auditoria geral · Histórico de pacotes':['General audit · Parcel history','综合审核 · 包裹历史'],
- 'Bases (DS)':['Destination stations (DS)','目的站点 (DS)'],'Bases distintas no resumo do período':['Distinct stations in the period summary','期间汇总中的不同站点'],'Waybills únicos':['Unique waybills','唯一运单'],'Sacas recebidas':['Bags received','已收袋数'],'Sacas Consolidadas 已装袋':['Consolidated bags','已装袋数'],'Pacotes avulsos':['Loose parcels','散件包裹'],'Taxa de Erro 错误率':['Error rate','错误率'],'Em bases divergentes':['Station discrepancies','站点差异'],'Parados no piso':['Unprocessed on floor','滞留包裹'],
+ 'Bases (DS)':['Destination stations (DS)','目的站点 (DS)'],'Bases distintas no resumo do período':['Distinct stations in the period summary','期间汇总中的不同站点'],'Waybills únicos':['Unique waybills','唯一运单'],'Sacas recebidas':['Bags received','已收袋数'],'Sacas Consolidadas 已装袋':['Consolidated bags','已装袋数'],'Pacotes avulsos':['Loose parcels','散件包裹'],'Taxa de Erro 错误率':['Error rate','错误率'],'Em bases divergentes':['Station discrepancies','站点差异'],'Possíveis parados no piso':['Possible parcels on floor','可能滞留包裹'],'Rastreamento parcial; não confirma presença física':['Partial tracking; physical presence not confirmed','部分轨迹核查；不确认实际在场'],
  'Total de auditorias':['Total audits','审核总数'],'Conformes':['Compliant','合规'],'Não conformes':['Non-compliant','不合规'],'Em andamento':['In progress','进行中'],'Auditorias por área':['Audits by area','按区域审核'],'Resumo de conformidade':['Compliance overview','合规概览'],'Registros de auditoria':['Audit records','审核记录'],
  'Redirecionamentos autorizados':['Authorized redirects','已授权改派'],'Histórico de autorizações':['Authorization history','授权历史'],'Localização e correção de pacotes':['Locate and correct parcels','包裹定位与纠正'],'Erros ativos':['Active errors','未处理错误'],'Corrigidos':['Corrected','已纠正'],'Autorizados':['Authorized','已授权'],'Nova auditoria':['New audit','新建审核'],'Salvar auditoria':['Save audit','保存审核'],'Pesquisar':['Search','搜索'],'Limpar filtros':['Clear filters','清除筛选'],'Exportar CSV':['Export CSV','导出 CSV'],
  'Operação':['Operation','操作'],'Volume':['Volume','数量'],'Qualidade':['Quality','质量'],'Divergências':['Discrepancies','差异'],'Atenção':['Attention','注意'],'Ranking':['Ranking','排名'],'Base original':['Original station','原站点'],'Base autorizada':['Authorized station','授权站点'],'Data da autorização':['Authorization date','授权日期'],'Quantidade autorizada (pacotes)':['Authorized quantity (parcels)','授权数量（包裹）'],'Observação':['Notes','备注'],'Situação':['Status','状态'],'Ação':['Action','操作'],'Destino':['Destination','目的地'],'Origem':['Origin','来源'],'Responsável':['Responsible','负责人'],'Área':['Area','区域'],'Status':['Status','状态'],'Data':['Date','日期']
 ,
  "📦 Pendências de piso e Not Arrived":["📦 Floor pending items and Not Arrived", "📦 场地滞留与未到货"],
  "Listas independentes · filtro Geral/T1/T2/T3 compartilhado · sem confirmação de expedição automática nesta etapa.":["Independent lists · shared All/T1/T2/T3 filter · no automatic dispatch confirmation at this stage.", "独立列表 · 共用全部/T1/T2/T3筛选 · 当前阶段尚未自动确认发运。"],
- "Pacotes e sacas sem movimentação há 48h+":["Parcels and bags without movement for 48h+", "超过48小时无动态的包裹和袋子"],
+ "Pacotes com possível permanência no piso":["Parcels possibly remaining on the floor", "可能滞留在场内的包裹"],
  "Candidatos à verificação; não comprova presença física no RDC":["Candidates for verification; does not confirm physical presence at the RDC", "待核查对象；不代表实物仍在RDC"],
  "Pacotes Not Arrived":["Not Arrived parcels", "未到货包裹"],
  "Ocorrências efetivamente identificadas no rastreamento":["Occurrences actually identified in tracking", "已通过物流轨迹确认的异常"],
@@ -860,26 +860,31 @@ $('sp2NotToggle').addEventListener('click',()=>sp2TogglePending('Not'));
 $('sp2ReloadPendencias').addEventListener('click',()=>sp2LoadPendencias());
 let sp2PendingSeq=0;
 async function sp2LoadPendencias(){
- const seq=++sp2PendingSeq,shift=selectedOperationalShift;
+ if(!currentUser||currentUser.id!==ADMIN_UID)return;
+ const seq=++sp2PendingSeq,shift=selectedOperationalShift,day=sp2SelectedDate();
  const status=$('sp2PendenciasStatus');status.textContent='Consultando pendências...';
+ for(const id of ['sp2PisoCount','sp2NotCount','paradosPisoValue'])$(id).textContent='—';
+ for(const id of ['sp2PisoRows','sp2NotRows','sp2PisoInfo','sp2NotInfo'])$(id).textContent='';
  try{
-  let q=db.from('sp2_rastreamento_pendencias').select('awb,saca,ultima_movimentacao,ultima_estacao,ultima_movimentacao_em,situacao,not_arrived,base_not_arrived,data_operacional,turno',{count:'exact'});
-  if(shift!=='GERAL')q=q.eq('turno',shift);
-  // Lista inicial limitada para evitar travar o navegador; totais usam count exato por categoria.
-  const pisoStates=['NAO_VERIFICADO','POSSIVEL_PISO','PERMANENCIA_CONFIRMADA','SAIDA_DIVERGENTE','NOT_ARRIVED'];
-  let piso=db.from('sp2_rastreamento_pendencias').select('awb,saca,ultima_movimentacao,ultima_estacao,ultima_movimentacao_em,situacao',{count:'exact'}).in('situacao',pisoStates).order('ultima_movimentacao_em',{ascending:true}).limit(100);
-  let not=db.from('sp2_rastreamento_pendencias').select('awb,saca,base_not_arrived,ultima_movimentacao,ultima_movimentacao_em,situacao',{count:'exact'}).eq('not_arrived',true).not('situacao','in','(REGULARIZADO,SAIDA_CONFIRMADA)').order('not_arrived_em',{ascending:false}).limit(100);
-  if(shift!=='GERAL'){piso=piso.eq('turno',shift);not=not.eq('turno',shift)}
-  const [a,b]=await Promise.all([piso,not]);if(seq!==sp2PendingSeq)return;
-  if(a.error||b.error)throw new Error(a.error?.message||b.error?.message);
-  $('sp2PisoCount').textContent=Number(a.count||0).toLocaleString('pt-BR');
-  $('sp2NotCount').textContent=Number(b.count||0).toLocaleString('pt-BR');
+  const filtered=q=>{q=q.eq('data_operacional',day);return shift==='GERAL'?q:q.eq('turno',shift)};
+  const pisoStates=['POSSIVEL_PISO','PERMANENCIA_CONFIRMADA'];
+  const piso=filtered(db.from('sp2_rastreamento_pendencias').select('awb,saca,ultima_movimentacao,ultima_estacao,ultima_movimentacao_em,situacao',{count:'exact'}).in('situacao',pisoStates).order('ultima_movimentacao_em',{ascending:true}).limit(100));
+  const not=filtered(db.from('sp2_rastreamento_pendencias').select('awb,saca,base_not_arrived,ultima_movimentacao,ultima_movimentacao_em,situacao',{count:'exact'}).eq('not_arrived',true).not('situacao','in','(REGULARIZADO,SAIDA_CONFIRMADA)').order('not_arrived_em',{ascending:false}).limit(100));
+  const cobertura=filtered(db.from('sp2_rastreamento_pendencias').select('awb',{count:'exact',head:true}).not('ultima_movimentacao_em','is',null).neq('situacao','NAO_VERIFICADO'));
+  const [a,b,c]=await Promise.all([piso,not,cobertura]);if(seq!==sp2PendingSeq||day!==sp2SelectedDate()||shift!==selectedOperationalShift)return;
+  if(a.error||b.error||c.error)throw new Error(a.error?.message||b.error?.message||c.error?.message);
+  if(![a.count,b.count,c.count].every(v=>Number.isSafeInteger(v)&&v>=0))throw Error('Contagem do rastreamento indisponível');
+  const disponivel=c.count>0||a.count>0||b.count>0;
+  $('sp2PisoCount').textContent=disponivel?numBR(a.count):'—';
+  $('sp2NotCount').textContent=disponivel?numBR(b.count):'—';
+  $('paradosPisoValue').textContent=disponivel?numBR(a.count):'—';
+  $('paradosPisoValue').title='Casos identificados pela consulta de rastreamento; não representa todos os pacotes da operação.';
   const fmt=x=>x?new Date(x.replace(' ','T')).toLocaleString('pt-BR'):'—';
   $('sp2PisoRows').innerHTML=(a.data||[]).map(r=>`<tr><td>${sp2PendingEscape(r.awb)}</td><td>${sp2PendingEscape(r.saca)}</td><td>${sp2PendingEscape(r.ultima_movimentacao)}</td><td>${sp2PendingEscape(fmt(r.ultima_movimentacao_em))}</td><td>${sp2PendingEscape(r.ultima_estacao)}</td><td>${sp2PendingEscape(r.situacao)}</td></tr>`).join('')||'<tr><td colspan="6">Nenhuma ocorrência cadastrada.</td></tr>';
   $('sp2NotRows').innerHTML=(b.data||[]).map(r=>`<tr><td>${sp2PendingEscape(r.awb)}</td><td>${sp2PendingEscape(r.saca)}</td><td>${sp2PendingEscape(r.base_not_arrived)}</td><td>${sp2PendingEscape(r.ultima_movimentacao)}</td><td>${sp2PendingEscape(fmt(r.ultima_movimentacao_em))}</td><td>${sp2PendingEscape(r.situacao)}</td></tr>`).join('')||'<tr><td colspan="6">Nenhum Not Arrived verificado.</td></tr>';
   $('sp2PisoInfo').textContent='Mostrando até 100 registros. Total acima considera todos os candidatos cadastrados.';
   $('sp2NotInfo').textContent='Mostrando até 100 registros. Total acima considera todos os Not Arrived cadastrados.';
-  status.textContent=currentLang==='zh'?`${shift} · Supabase查询完成。物流轨迹确认需要机器人集成。`:currentLang==='en'?`${shift} · Supabase queries completed. Tracking confirmation requires robot integration.`:`${shift} · consultas ao Supabase concluídas. A confirmação por rastreamento depende da integração do robô.`;
+  status.textContent=disponivel?(currentLang==='zh'?`${day} · ${shift} · ${numBR(c.count)} 条已核查记录；部分覆盖。`:currentLang==='en'?`${day} · ${shift} · ${numBR(c.count)} tracking records; partial coverage.`:`${day} · ${shift} · ${numBR(c.count)} registros com movimentação consultada; cobertura parcial.`):(currentLang==='zh'?'该日期和班次尚无轨迹核查记录。':currentLang==='en'?'No tracking records yet for this date and shift.':'Ainda não há registros de rastreamento para esta data e turno.');
  }catch(e){if(seq!==sp2PendingSeq)return;status.textContent=(currentLang==='zh'?'待处理项目不可用：':currentLang==='en'?'Pending items unavailable: ':'Pendências indisponíveis: ')+e.message;}
 }
 
@@ -919,6 +924,7 @@ async function sp2LoadDaily(){
  for(const id of ['taxaErroValue','basesDivergentesValue','paradosPisoValue','divergenciasNaoCobertasValue'])if($(id))$(id).textContent='—';
  $('waybillsProblemaNote').textContent='Consultando Auditoria V2...';
  void sp2LoadQuality(token,shift,day);
+  void sp2LoadPendencias();
  $('painelSync').textContent=`Consultando ${shift} · ${day}...`;
  try{
   // GERAL não é um turno gravado obrigatoriamente no banco. Usar GERAL se existir;
@@ -981,7 +987,7 @@ async function sp2LoadDaily(){
   $('painelSync').textContent=`${shift} · ${day} · atualizado ${r.atualizado_em?new Date(r.atualizado_em).toLocaleTimeString('pt-BR'):'—'} · Supabase`;
   saveDashboard();
   await loadAudits();if(token!==sp2LoadToken)return;
-  sp2LoadPendencias();if(typeof loadErros==='function'){errPage=0;loadErros()}
+  if(typeof loadErros==='function'){errPage=0;loadErros()}
  }catch(e){if(token===sp2LoadToken){$('painelSync').textContent='Falha ao consultar Supabase: '+(e?.message||e)+(hadCache?' · mantendo dados salvos':'');console.warn('Falha indicadores',e)}}
 }
 async function selectOperationalShift(shift){
